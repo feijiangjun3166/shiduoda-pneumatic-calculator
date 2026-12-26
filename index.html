@@ -1,1 +1,198 @@
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="仕多达智能气力输送工程计算器，提供真空负压输送风量、管道气速、压损及功率初步估算。">
+<title>气力输送工程计算器 - 苏州仕多达智能科技有限公司</title>
+<style>
+:root{--blue:#1266a8;--dark:#123451;--green:#16a085;--bg:#f2f6fa;--line:#dce5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Microsoft YaHei",Arial,sans-serif;color:#263849}
+header{background:linear-gradient(120deg,#0c365b,#1478b9);color:white;padding:28px 18px}
+.head{max-width:1100px;margin:auto}
+.logo{font-size:14px;letter-spacing:2px;color:#c9e8ff}
+h1{font-size:27px;margin:12px 0 8px}
+header p{margin:0;color:#d8eafa;font-size:14px}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.panel{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px #173c5910}
+h2{font-size:18px;color:var(--dark);margin:0 0 16px;border-left:4px solid var(--blue);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.field label{display:block;font-size:13px;color:#536575;margin-bottom:7px}
+.field input,.field select{width:100%;height:42px;border:1px solid var(--line);border-radius:7px;padding:0 10px;font-size:15px;background:white;color:#20384d}
+.field input:focus,.field select:focus{outline:2px solid #b8dcf7;border-color:var(--blue)}
+.unit{font-size:12px;color:#8495a4;margin-top:5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:0;border-radius:7px;padding:12px 22px;background:var(--blue);color:white;font-size:14px;cursor:pointer}
+button.secondary{background:#eaf1f6;color:#36536b}
+button:hover{opacity:.9}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{background:#f1f7fb;border:1px solid #e1edf5;border-radius:9px;padding:15px}
+.metric small{display:block;color:#647b8e;font-size:12px}
+.metric strong{display:block;color:#1266a8;font-size:23px;margin-top:8px;word-break:break-word}
+.metric em{font-style:normal;font-size:12px;color:#6d8293}
+.notice{background:#fff8e8;border-left:4px solid #e5a42b;padding:13px 15px;border-radius:6px;font-size:13px;line-height:1.8;color:#765b23}
+.output{line-height:1.9;font-size:14px;color:#40586b}
+footer{text-align:center;color:#7c8d9a;padding:25px 15px;font-size:12px;line-height:2}
+footer a{color:#1266a8;text-decoration:none}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.panel{padding:15px}.metric strong{font-size:20px}}
+@media print{header{background:#fff;color:#123451}header p,.actions,footer{display:none}body{background:white}.panel{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<header>
+<div class="head">
+<div class="logo">SHIDUODA INTELLIGENT TECHNOLOGY</div>
+<h1>气力输送工程计算器</h1>
+<p>真空负压输送 · 管道参数 · 风量估算 · 压力损失 · 风机功率</p>
+</div>
+</header>
+
+<main>
+<section class="panel">
+<h2>一、输送系统基本参数</h2>
+<div class="grid">
+<div class="field"><label>输送方式</label><select id="mode"><option value="vacuum">真空负压输送</option><option value="pressure">正压气力输送</option></select></div>
+<div class="field"><label>输送形式</label><select id="type"><option value="batch">间歇式输送</option><option value="continuous">连续式输送</option></select></div>
+<div class="field"><label>目标输送产能（t/h）</label><input id="capacity" type="number" value="2" min="0.01" step="0.1"></div>
+<div class="field"><label>物料堆积密度（kg/m³）</label><input id="density" type="number" value="600" min="1"></div>
+<div class="field"><label>物料粒径（目）</label><input id="mesh" type="number" value="80" min="1"></div>
+<div class="field"><label>物料含水率（%）</label><input id="moisture" type="number" value="1" min="0"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>二、输送管道参数</h2>
+<div class="grid">
+<div class="field"><label>管道内径（mm）</label><select id="diameter"><option value="38">DN38</option><option value="50">DN50</option><option value="65">DN65</option><option value="76" selected>DN76</option><option value="89">DN89</option><option value="102">DN102</option><option value="125">DN125</option><option value="150">DN150</option><option value="200">DN200</option></select></div>
+<div class="field"><label>水平输送距离（m）</label><input id="horizontal" type="number" value="10" min="0"></div>
+<div class="field"><label>垂直提升高度（m）</label><input id="vertical" type="number" value="5" min="0"></div>
+<div class="field"><label>斜管长度（m）</label><input id="incline" type="number" value="0" min="0"></div>
+<div class="field"><label>90°弯头数量（个）</label><input id="elbows" type="number" value="2" min="0"></div>
+<div class="field"><label>三通数量（个）</label><input id="tees" type="number" value="0" min="0"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>三、工程计算条件</h2>
+<div class="grid">
+<div class="field"><label>设计输送气速（m/s）</label><input id="velocity" type="number" value="20" min="1" step="0.5"></div>
+<div class="field"><label>工况空气密度（kg/m³）</label><input id="airDensity" type="number" value="1.2" min="0.1" step="0.1"></div>
+<div class="field"><label>过滤器及设备附加压损（kPa）</label><input id="extraLoss" type="number" value="5" min="0" step="0.5"></div>
+<div class="field"><label>设计余量（%）</label><input id="margin" type="number" value="20" min="0"></div>
+<div class="field"><label>管道摩阻系数（估算）</label><input id="friction" type="number" value="0.025" min="0.001" step="0.001"></div>
+<div class="field"><label>风机综合效率（%）</label><input id="efficiency" type="number" value="65" min="1" max="100"></div>
+</div>
+<div class="actions">
+<button onclick="calculate()">开始计算</button>
+<button class="secondary" onclick="resetForm()">恢复默认参数</button>
+<button class="secondary" onclick="window.print()">打印 / 保存 PDF</button>
+</div>
+</section>
+
+<section class="panel" id="resultPanel">
+<h2>四、计算结果</h2>
+<div class="results">
+<div class="metric"><small>管道截面积</small><strong id="area">—</strong><em>m²</em></div>
+<div class="metric"><small>理论设计风量</small><strong id="flow">—</strong><em>m³/h</em></div>
+<div class="metric"><small>实际管道气速</small><strong id="actualVelocity">—</strong><em>m/s</em></div>
+<div class="metric"><small>空气质量流量</small><strong id="airMass">—</strong><em>kg/h</em></div>
+<div class="metric"><small>估算系统压损</small><strong id="pressure">—</strong><em>kPa</em></div>
+<div class="metric"><small>估算轴功率需求</small><strong id="power">—</strong><em>kW</em></div>
+<div class="metric"><small>设计建议风量</small><strong id="designFlow">—</strong><em>m³/h</em></div>
+<div class="metric"><small>目标气固质量比</small><strong id="ratio">—</strong><em>kg/kg</em></div>
+</div>
+<div style="margin-top:18px">
+<h2>五、工程选型提示</h2>
+<div class="output" id="advice">填写参数后点击“开始计算”，生成工程估算结果。</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>六、计算模型及使用说明</h2>
+<div class="notice">
+1. 本工具用于气力输送方案前期估算和管道参数初步核算。<br>
+2. 风量根据管道截面积和设计气速计算；压损采用简化工程估算模型。<br>
+3. 实际输送能力受物料流动性、粒径分布、含水率、管路结构、过滤器阻力及气固两相流状态影响。<br>
+4. 风机或罗茨风机最终选型应结合实际工况性能曲线、系统泄漏量、过滤器压损和物料输送试验进行校核。<br>
+5. 本计算结果不能替代正式工程设计、设备性能保证及现场试验。
+</div>
+</section>
+</main>
+
+<footer>
+<strong>苏州仕多达智能科技有限公司</strong><br>
+专注粉体自动化 · 真空上料 · 负压气力输送 · 反应釜固体投料系统<br>
+<a href="https://www.shiduoda.com" target="_blank">www.shiduoda.com</a>
+&nbsp; | &nbsp;
+<a href="https://www.jsshangliaoji.com" target="_blank">www.jsshangliaoji.com</a><br>
+© Shiduoda Intelligent Technology
+</footer>
+
+<script>
+function val(id){return Number(document.getElementById(id).value)}
+function fmt(n,d=2){return Number.isFinite(n)?n.toFixed(d):"—"}
+function calculate(){
+ const ids=["capacity","density","horizontal","vertical","incline","elbows","tees","diameter","velocity","airDensity","extraLoss","margin","friction","efficiency","moisture"];
+ for(const id of ids){
+  const e=document.getElementById(id);
+  if(!Number.isFinite(Number(e.value))||Number(e.value)<0){
+   alert("请检查输入参数，所有数值应为有效的非负数。");e.focus();return;
+  }
+ }
+ const capacity=val("capacity"),density=val("density");
+ const D=val("diameter")/1000,v=val("velocity"),rho=val("airDensity");
+ const margin=val("margin")/100, f=val("friction"),eta=val("efficiency")/100;
+ if(capacity<=0||density<=0||D<=0||v<=0||rho<=0||f<=0||eta<=0||eta>1){
+  alert("产能、密度、管径、气速、空气密度、摩阻系数及效率必须大于零，效率不能超过100%。");return;
+ }
+ const area=Math.PI*D*D/4;
+ const flow=area*v*3600;
+ const designFlow=flow*(1+margin);
+ const actualV=designFlow/3600/area;
+ const airMass=designFlow*rho;
+ const solidMass=capacity*1000;
+ const ratio=solidMass/airMass;
+ const L=val("horizontal")+val("vertical")+val("incline");
+ const fittings=val("elbows")*8+val("tees")*12;
+ const equivalent=L+fittings;
+ const dynamic=0.5*rho*actualV*actualV;
+ const pipeLoss=f*equivalent/D*dynamic/1000;
+ const elevationLoss=val("vertical")*9.81*density/1000*0.03;
+ const pressure=pipeLoss+elevationLoss+val("extraLoss");
+ const power=designFlow/3600*pressure*1000/eta/1000;
+ document.getElementById("area").textContent=fmt(area,4);
+ document.getElementById("flow").textContent=fmt(flow,1);
+ document.getElementById("actualVelocity").textContent=fmt(actualV,1);
+ document.getElementById("airMass").textContent=fmt(airMass,1);
+ document.getElementById("pressure").textContent=fmt(pressure,2);
+ document.getElementById("power").textContent=fmt(power,2);
+ document.getElementById("designFlow").textContent=fmt(designFlow,1);
+ document.getElementById("ratio").textContent=fmt(ratio,3);
+ let tips=[];
+ if(actualV<12)tips.push("当前气速偏低，需结合物料沉降特性核查堵管风险。");
+ else if(actualV>28)tips.push("当前气速较高，建议核查管道磨损、物料破碎及过滤器负荷。");
+ else tips.push("当前气速处于常见粉体输送初步估算区间，仍需结合物料试验确认。");
+ if(ratio>15)tips.push("气固质量比偏高，建议复核输送浓度、风量和实际产能。");
+ if(val("moisture")>3)tips.push("物料含水率较高，需重点评估粘附、结块及过滤器糊袋风险。");
+ if(val("vertical")>10)tips.push("垂直提升高度较大，建议重点校核提升段压损及物料返落。");
+ if(val("elbows")>4)tips.push("弯头数量较多，建议优化管路走向并采用大曲率弯头。");
+ tips.push("初步建议风量："+fmt(designFlow,1)+" m³/h。");
+ tips.push("按简化模型估算功率需求："+fmt(power,2)+" kW；最终电机功率应结合设备曲线和启动工况确定。");
+ tips.push("输送模式："+(document.getElementById("mode").value==="vacuum"?"真空负压":"正压")+"；运行形式："+(document.getElementById("type").value==="batch"?"间歇式":"连续式")+"。");
+ document.getElementById("advice").innerHTML=tips.map(t=>"• "+t).join("<br>");
+ document.getElementById("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetForm(){
+ document.querySelectorAll("input").forEach(e=>e.value=e.defaultValue);
+ document.querySelectorAll("select").forEach(e=>e.selectedIndex=e.id==="diameter"?3:0);
+ ["area","flow","actualVelocity","airMass","pressure","power","designFlow","ratio"].forEach(id=>document.getElementById(id).textContent="—");
+ document.getElementById("advice").textContent="填写参数后点击“开始计算”，生成工程估算结果。";
+}
+calculate();
+</script>
+</body>
+</html>
+
